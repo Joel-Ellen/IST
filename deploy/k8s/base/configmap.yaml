@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aegis-config
+  namespace: campus-aegis
+data:
+  AEGIS_CONFIG_DIR: /app/config
+  AEGIS__APP__RUNTIME_PROFILE: production
+  AEGIS__APP__ENV: prod
+  AEGIS__BUS__BACKEND: kafka
+  AEGIS__BUS__KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  AEGIS__GRAPH__BACKEND: nebula
+  AEGIS__GRAPH__NEBULA_HOSTS: nebula-graphd:9669
+  AEGIS__STORAGE__CLICKHOUSE_URL: clickhouse://clickhouse:9000/aegis
+  AEGIS__STORAGE__ELASTICSEARCH_URL: http://elasticsearch:9200
+  AEGIS__STORAGE__REDIS_URL: redis://redis:6379/0
+  AEGIS__VECTOR__BACKEND: milvus
+  AEGIS__COMPLIANCE__MASKING_BACKEND: presidio
+  AEGIS__COMPLIANCE__AUDIT_BACKEND: immudb
+  AEGIS__COMPLIANCE__IMMUDB_ADDR: immudb:33222
+  AEGIS__ZEROTRUST__PDP_BACKEND: casbin
+  AEGIS__AGENTS__ORCHESTRATOR_BACKEND: langgraph
+  AEGIS__AGENTS__CHECKPOINTER_BACKEND: redis
+  AEGIS__OBSERVABILITY__OTEL_ENDPOINT: http://otel-collector:4317

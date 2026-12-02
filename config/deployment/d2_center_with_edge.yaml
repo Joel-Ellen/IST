@@ -1,0 +1,32 @@
+# D2 中心认知大脑 + 边缘轻探针（§4.5）：多校区/附属医院；边缘 K3s 4C8G，72h 自治
+app:
+  deployment_mode: d2_center_with_edge
+bus:
+  backend: kafka
+  command_backend: nats           # §6.2 生产：Kafka 事件 + NATS 低延迟指令
+graph:
+  backend: nebula
+vector:
+  backend: milvus
+llm:
+  provider: vllm
+  model_main: Qwen2.5-72B-Instruct
+  model_edge: Qwen2.5-7B-Instruct
+scan:
+  worker_concurrency: 8          # 边缘分片并发下降，中心汇聚
+compliance:
+  masking_backend: presidio      # 边缘即脱敏，仅上传脱敏元数据/图增量边/异常摘要
+  audit_backend: immudb
+zerotrust:
+  pdp_backend: casbin
+  latency_budget_ms:             # 边缘本地闭环保 M12
+    detect_decide: 1200
+    dispatch: 200
+    effect: 900
+    verify: 900
+edge:
+  runtime: k3s
+  resources: {cpu: 4, memory_gb: 8}
+  autonomy_hours: 72
+  upload_only: [masked_metadata, graph_delta_edges, anomaly_summary]
+  bandwidth_reduction_target: 0.9

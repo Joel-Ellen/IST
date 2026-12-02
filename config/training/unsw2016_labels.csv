@@ -1,0 +1,32 @@
+mac,device_name,true_type,physical_group,mapping_status,label_source,notes
+d0:52:a8:00:67:5e,Smart Things,,physical-5f44076a24ad87e1,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+44:65:0d:56:cc:d3,Amazon Echo,,physical-e869fad8c2f5716d,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+70:ee:50:18:34:43,Netatmo Welcome,security_camera,physical-9d3a54f4ac171d25,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+f4:f2:6d:93:51:f1,TP-Link Day Night Cloud camera,security_camera,physical-eef3abe8216bb75e,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+00:16:6c:ab:6b:88,Samsung SmartCam,security_camera,physical-94073bbf5919ce45,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+30:8c:fb:2f:e4:b2,Dropcam,security_camera,physical-e7f2065b7d50c957,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+00:62:6e:51:27:2e,Insteon Camera,security_camera,physical-e94a376a4a53370f,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+e8:ab:fa:19:de:4f,Insteon Camera,security_camera,physical-e94a376a4a53370f,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+00:24:e4:11:18:a8,Withings Smart Baby Monitor,security_camera,physical-7612d8e3ecd9a26c,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+ec:1a:59:79:f4:89,Belkin Wemo switch,,physical-742fbba159b0ced0,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+50:c7:bf:00:56:39,TP-Link Smart plug,,physical-ada559f030ab9c14,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+74:c6:3b:29:d7:1d,iHome,,physical-5a99d1cc3224b358,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+ec:1a:59:83:28:11,Belkin wemo motion sensor,generic_iot_sensor,physical-970c61d2b3b64270,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+18:b4:30:25:be:e4,NEST Protect smoke alarm,generic_iot_sensor,physical-d79ee25599b16be6,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+70:ee:50:03:b8:ac,Netatmo weather station,generic_iot_sensor,physical-c4e51e10ce18f12c,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+00:24:e4:1b:6f:96,Withings Smart scale,,physical-356ab96cc0379010,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+74:6a:89:00:2e:25,Blipcare Blood Pressure meter,,physical-6db87208640214d1,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+00:24:e4:20:28:c6,Withings Aura smart sleep sensor,,physical-5b8289a427e32675,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+d0:73:d5:01:83:08,Light Bulbs LiFX Smart Bulb,,physical-ae9605fa81ab286c,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+18:b7:9e:02:20:44,Triby Speaker,,physical-d4a81fd08f1b7c10,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+e0:76:d0:33:bb:85,PIX-STAR Photo-frame,,physical-e4ea019c277f56c6,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+70:5a:0f:e4:9b:c0,HP Printer,,physical-4721ee54d9415411,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+08:21:ef:3b:fc:e3,Samsung Galaxy Tab,office_mobile_terminal,physical-7e9da4f4c64075c6,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+30:8c:fb:b6:ea:45,Nest Dropcam,security_camera,physical-6c483e45ec5381b9,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+40:f3:08:ff:1e:da,Android Phone,office_mobile_terminal,physical-e6af9f63275f91d2,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+74:2f:68:81:69:42,Laptop,office_mobile_terminal,physical-cc994acef60ec35d,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+ac:bc:32:d4:6f:2f,MacBook,office_mobile_terminal,physical-bdd1b5f69c3aa8de,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+b4:ce:f6:a7:a3:c2,Android Phone,office_mobile_terminal,physical-fd1b494a958dd452,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+d0:a6:37:df:a1:e1,IPhone,office_mobile_terminal,physical-88f1d0f6995ac976,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+f4:5c:89:93:cc:85,MacBook/Iphone,office_mobile_terminal,physical-c6c6b6220ead5550,curated_function_mapping,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels
+14:cc:20:51:33:ea,TPLink Router Bridge LAN (Gateway),,physical-5a288c25afbb6c20,excluded_not_equivalent,List_Of_Devices.txt,Function-to-campus-category mapping; not publisher campus labels

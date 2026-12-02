@@ -1,0 +1,6 @@
+{
+  "mirror": "https://huggingface.co/datasets/Taqui/lanl-cyber-datasets/resolve/3af41f33afc5fa85746066fecec64a7c4fd12802/lanl-2015/redteam.txt.gz",
+  "source": "https://csr.lanl.gov/data/cyber1/",
+  "sha256": "606635837c684ad11e464075ecf97bc5df325ff7d7f64614d2d8c8af18051669",
+  "rows": 749
+}

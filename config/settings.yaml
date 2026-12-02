@@ -1,0 +1,134 @@
+# CampusAegis 基础配置（默认值见 src/campus_aegis/core/config.py）
+# 部署模式覆盖文件：config/deployment/<mode>.yaml（设计方案 §4.5）
+# 环境变量覆盖：AEGIS__<SECTION>__<KEY>，例如 AEGIS__GRAPH__BACKEND=nebula
+
+app:
+  name: CampusAegis
+  env: dev
+  deployment_mode: d1_center_private_cloud
+  # local = 框架自检（内存/桩实现，无需 Kafka/Nebula/vLLM）；production = 按部署模式接真实组件
+  runtime_profile: local
+  campus_name: 示例校区
+  timezone: Asia/Shanghai
+  data_dir: var
+
+bus:
+  backend: memory          # production：kafka（24 分区 / 三副本 / acks=all）
+  kafka_acks: all
+  kafka_partitions: 24
+  kafka_replication_factor: 3
+
+storage:
+  clickhouse_url: clickhouse://localhost:9000/aegis
+  elasticsearch_url: http://localhost:9200
+  minio_bucket_raw: aegis-raw
+  minio_worm: true
+
+graph:
+  backend: memory          # 生产：nebula（D1 小规模可选 neo4j）
+  cdc_latency_budget_ms: 1000
+  daily_snapshot: true
+
+vector:
+  backend: memory          # 生产：milvus + BGE-M3
+
+llm:
+  provider: echo           # 生产：vllm（Qwen2.5-72B-Instruct）+ 7B 边缘 + 云端备用（cloud）
+  may_trigger_high_risk_action: false   # §5.7.3 硬约束，不可开启
+  model_cloud: spark-x2.6-4b   # 讯飞星火 MaaS v2（2026-11-17 真实模型实测通过）
+  cloud_base_url: https://maas-api.cn-huabei-1.xf-yun.com/v2
+  # cloud_api_key: 经环境变量 AEGIS__LLM__CLOUD_API_KEY 注入，禁止写入仓库文件
+  cloud_max_retries: 2
+  cloud_thinking: disabled   # 结构化轻任务关闭深度思考省 token；enabled/auto 可选
+  timeout_s: 30
+
+rag:
+  local_hops: 2
+  global_top_k: 8
+  community_algorithm: leiden
+
+agents:
+  orchestrator_backend: memory   # 生产：langgraph（StateGraph + Checkpointer）
+  checkpointer_backend: memory   # 生产：redis / kafka
+  max_retry: 3
+  subagent_timeout_s: 3.0
+  backup_worker_switch_s: 3.0
+  scheduling_budget_ms: 200
+  critic_enabled: true
+  dual_sign_min_level: L2
+  human_in_loop_min_level: L3
+
+mcp:
+  server_name: campus-aegis-mcp
+  sandbox_backend: none          # 生产：docker（POC 受限沙箱，禁破坏性 Payload）
+  forbid_destructive_payload: true
+
+scan:
+  default_profile: L2
+  worker_concurrency: 16
+  exclude_class_hours: true
+  sensitive_segments_passive_only:
+    - 10.30.0.0/16
+  total_coverage_target: 12000
+
+fingerprint:
+  modalities: [xstat, xfreq, xprobe, gcorr]
+  fusion_model: gated_multimodal_v2
+  confidence_tau: 0.85
+  shadow_observation_window_days: 7
+
+detection:
+  min_tactic_phases_for_chain: 3
+  theta_apt: 0.75
+  long_window_days: 30
+  daily_review_alert_budget: 200
+  subgraph_query_budget_ms: 300
+
+risk:
+  rctx_weights:
+    cvss_base: 0.35
+    epss: 0.20
+    path_reachability: 0.25
+    asset_criticality: 0.20
+
+zerotrust:
+  pdp_backend: memory            # 生产：casbin
+  peps: [packetfence_coa, cilium_ebpf, openziti_session]
+  soar_engine: internal          # 生产：shuffle
+  tscore_init: 100.0
+  gamma_shadow: 25.0
+  gamma_risk: 3.5           # R_ctx 为 0-10 分制；过小会导致 Tscore 下界高于快路径阈值 40
+  gamma_anomaly: 30.0
+  fastpath_threshold: 40.0
+  guardrail_core_academic: true
+  latency_budget_ms:
+    detect_decide: 1500
+    dispatch: 300
+    effect: 1000
+    verify: 1000
+
+compliance:
+  masking_backend: stub          # 生产：presidio
+  audit_backend: memory          # 生产：immudb（Merkle 包含证明）
+  fpe_mode: consistent_hash      # Presidio 生产实现使用带密钥 HMAC；FF1 尚未实现，选择时明确拒绝
+  # production 必须通过密钥配置注入 AEGIS__COMPLIANCE__PSEUDONYMIZATION_KEY（至少 32 字节）
+  presidio_language: zh         # Analyzer 服务需安装相应语言模型和识别器
+  purpose_bound_query: true
+
+reports:
+  renderers: [markdown, chromium]
+  degrade_to_stat_template: true
+
+api:
+  host: 127.0.0.1
+  port: 8080
+  prefix: /api/v1
+  rate_limit_rps: 200
+
+observability:
+  prometheus_enabled: true
+  capacity_events_per_day: 500000
+  graph_write_peak_tps: 5000
+  # 指标实测值持久化路径（§7.3：eval 进程写、`aegis metrics`/看板读）；
+  # 留空 = <项目根>/var/metrics/actuals.json（相对路径锚定项目根，不随 CWD 漂移）
+  # metrics_persist_path: var/metrics/actuals.json

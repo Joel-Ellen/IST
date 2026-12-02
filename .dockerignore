@@ -1,0 +1,15 @@
+# Dockerfiles use only packaged application code and deployment configuration.
+**
+!pyproject.toml
+!requirements.txt
+!README.md
+!src/
+!src/**
+!config/
+!config/**
+!deploy/
+!deploy/docker/
+!deploy/docker/Dockerfile.*
+**/__pycache__/
+**/*.pyc
+!deploy/docker/install-immuclient.py

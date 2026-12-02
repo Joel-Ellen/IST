@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: campus-aegis
+  labels:
+    app.kubernetes.io/part-of: campus-aegis
+    pod-security.kubernetes.io/enforce: restricted

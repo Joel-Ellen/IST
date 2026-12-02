@@ -1,0 +1,10 @@
+{
+  "model": "/campus/east-campus.glb",
+  "buildings": [
+    { "name": "图书馆", "node": "Library", "position": [12.5, 18.2, 8.4] },
+    { "name": "实验楼", "node": "Laboratory", "position": [-24.0, 15.6, 6.8] },
+    { "name": "数据中心机房", "node": "Data-Center", "position": [3.0, 12.4, -14.0] },
+    { "name": "行政楼", "node": "Administration", "position": [-8.0, 14.0, 18.5] },
+    { "name": "食堂", "node": "Canteen", "position": [28.0, 10.2, -6.0] }
+  ]
+}

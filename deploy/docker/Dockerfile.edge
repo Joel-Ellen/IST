@@ -1,0 +1,18 @@
+# 边缘轻探针镜像（D2：K3s 4C8G，72h 自治；仅上传脱敏元数据/图增量边/异常摘要）
+FROM python:3.11-slim AS base
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    AEGIS_CONFIG_DIR=/app/config \
+    AEGIS_DEPLOYMENT_MODE=d2_center_with_edge
+
+WORKDIR /app
+
+COPY pyproject.toml requirements.txt README.md ./
+COPY src ./src
+COPY config ./config
+
+RUN pip install --upgrade pip && pip install -r requirements.txt && pip install --no-deps .
+
+# 边缘组件（生产镜像内安装）：zeek、mercury、naabu、nuclei、presidio-analyzer
+CMD ["python", "-m", "campus_aegis.cli", "doctor", "--quiet"]

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aegis-worker
+  namespace: campus-aegis
+  labels: {app: aegis-worker}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: aegis-worker}
+  template:
+    metadata:
+      labels: {app: aegis-worker}
+    spec:
+      containers:
+        - name: worker
+          image: campusaegis/worker:0.1.0
+          envFrom: [{configMapRef: {name: aegis-config}}]
+          resources:
+            requests: {cpu: "1", memory: "2Gi"}
+            limits: {cpu: "4", memory: "8Gi"}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            seccompProfile: {type: RuntimeDefault}
+            capabilities: {drop: ["ALL"]}

@@ -1,0 +1,153 @@
+{
+  "source": "https://iotanalytics.unsw.edu.au/iottraces.html",
+  "downloaded_on": "2026-11-17",
+  "files": [
+    {
+      "name": "16-09-23.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-23.csv.zip",
+      "bytes": 4780393,
+      "sha256": "8d5ca8ab6fa28de0d4b4d1968f0c76a26bd24af69f733d20da1a1ab09d25c9e3",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-09-24.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-24.csv.zip",
+      "bytes": 3921558,
+      "sha256": "5a07a7e54df9fa55e158c82864b945dd9682134525ba6ea4043371ad0f190460",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-09-25.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-25.csv.zip",
+      "bytes": 2780335,
+      "sha256": "8216320302a0825d52e40e2a094030450bfe55d4cee2173e53a178c30ae27671",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-09-26.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-26.csv.zip",
+      "bytes": 3015792,
+      "sha256": "2dc88e854661ccecc107b17e68e5ebcb4c1fce46fb7390a9a2bc76367794e0d4",
+      "publisher_checksum": false
+    },
+    {
+      "name": "List_Of_Devices.txt",
+      "url": "https://iotanalytics.unsw.edu.au/resources/List_Of_Devices.txt",
+      "bytes": 1531,
+      "sha256": "9f2e666a042defd3c2386e23227bf31bd67545f32456c12df1f929f2da2c57e0",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-09-27.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-27.csv.zip",
+      "bytes": 2779831,
+      "sha256": "0fca46bf5019662d6c034428389ff78e6af01b43d3b70554a7c4b2eb5802ce84",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-09-28.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-28.csv.zip",
+      "bytes": 10256614,
+      "sha256": "05a73851b38a701b16825c5f181c9a74d0674c55cb97a6d241b39623266c8144",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-09-29.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-29.csv.zip",
+      "bytes": 4305183,
+      "sha256": "cb1c8b3c92738a24dde23fad7568ed086bec760b3d1c6e1c4176a87c0d7b2749",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-09-30.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-09-30.csv.zip",
+      "bytes": 4500841,
+      "sha256": "f99f2c3cbfca7b8cc7b94f64f8fd5504569fbd7f13f1f94021afc52547f84d8d",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-01.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-01.csv.zip",
+      "bytes": 4229129,
+      "sha256": "319534e50277e60f7190199d3037b8fa2146f5bc4f7fe56c95afc26798e92da0",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-02.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-02.csv.zip",
+      "bytes": 3500958,
+      "sha256": "f2b3b6a9b546e2af7b5ec02b49c7afbceeb1a9db8b500076f4705461136b324a",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-03.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-03.csv.zip",
+      "bytes": 3871466,
+      "sha256": "294c84a6808dac642510f69ef5d19a872fbabee95914427c843e183b59db296b",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-04.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-04.csv.zip",
+      "bytes": 9230559,
+      "sha256": "8db1098188bbe00930c66fa457085eea7fa28724dddedb05c3fd7590a1b14c2d",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-05.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-05.csv.zip",
+      "bytes": 9273086,
+      "sha256": "6544dd69f2cd56cbf858bd3ad787efd52ead3280b387a3c547d5a66858ea32c1",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-06.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-06.csv.zip",
+      "bytes": 4004946,
+      "sha256": "64b0918884b8aebf66860976081af19d3457965fde4b2fdc889ec3dcc944a367",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-07.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-07.csv.zip",
+      "bytes": 7212671,
+      "sha256": "5fbfbca7385fa170e190b58eb6a0df002c9e7a8f26221afa21d1920d0246f01e",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-08.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-08.csv.zip",
+      "bytes": 3416779,
+      "sha256": "088f8ef2500abd12bde55970117815e1fa9d999e222fef7e0f0c9eb90abb4e57",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-09.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-09.csv.zip",
+      "bytes": 3117313,
+      "sha256": "b5934753ab9a4b03d159fa1951092ed8f8412545132d83ac9647396ead4d4779",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-10.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-10.csv.zip",
+      "bytes": 3214650,
+      "sha256": "3fcef6737610899e8807cca4edf5dd5052ba003c19f3192431c9d56dd41475c7",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-11.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-11.csv.zip",
+      "bytes": 9597947,
+      "sha256": "5b04d7ef3342df94c6ad25c6e59d25842168367340e6af25be4880038f25bab7",
+      "publisher_checksum": false
+    },
+    {
+      "name": "16-10-12.csv.zip",
+      "url": "https://iotanalytics.unsw.edu.au/iottestbed/csv/16-10-12.csv.zip",
+      "bytes": 17260269,
+      "sha256": "f182d0ef9ef9949d67ca50102d9e9ec4c315d256138845278948c53a0658e58c",
+      "publisher_checksum": false
+    }
+  ]
+}

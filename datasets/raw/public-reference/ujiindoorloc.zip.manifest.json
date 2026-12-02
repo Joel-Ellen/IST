@@ -1,0 +1,9 @@
+{
+  "url": "https://archive.ics.uci.edu/static/public/310/ujiindoorloc.zip",
+  "sha256": "893512b82dfd7a7c345d84195b1c8019fbca0fa0d7820ce491ce5aa45ec3782f",
+  "rows": {
+    "UJIndoorLoc/trainingData.csv": 19937,
+    "UJIndoorLoc/validationData.csv": 1111
+  },
+  "checked": "2026-11-20T07:04:37.298830+00:00"
+}

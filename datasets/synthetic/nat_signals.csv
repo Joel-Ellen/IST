@@ -1,0 +1,15 @@
+device_uuid,ip_id_monotonic_violation,tcp_timestamp_slope_dev,ttl_hop_anomaly_decrement,distinct_ttl_values
+u-2f5bf694b3b6acd8,0.553,0.321,1,3
+u-3d8cc4414e89465e,0.373,0.515,1,4
+u-56fd38eb6434beba,0.486,0.59,1,4
+u-6d5200f019a877ab,0.598,0.313,1,2
+u-91d19e4d12acad45,0.42,0.364,2,4
+u-a0eb05e0b153577d,0.779,0.25,1,3
+u-aa3c750a6d941b14,0.754,0.685,1,3
+u-ae73d1244a9d78d9,0.669,0.606,1,5
+u-aedfd4d362bfbfc7,0.527,0.632,2,4
+u-ce4092471ecd8cff,0.401,0.629,1,2
+u-f04e5eb1d0854cb8,0.688,0.509,2,5
+u-f2d6c8f6b793c74c,0.389,0.552,1,2
+u-f377ad4e69db16b0,0.796,0.41,1,5
+u-ffa2d303297ddaa2,0.639,0.315,2,4

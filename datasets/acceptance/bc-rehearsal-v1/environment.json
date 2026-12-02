@@ -1,0 +1,6 @@
+{
+  "platform": "Windows-10-10.0.26200-SP0",
+  "docker_cli": null,
+  "kubectl_cli": null,
+  "note": "CLI availability is not cluster readiness"
+}

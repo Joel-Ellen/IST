@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "acceptance_eligible": false,
+  "seed": "sha256:probe-v1",
+  "source_sha256": "fad6ac6782fab7657116dd092a281d83a2ea75d95b5693aa995f40a590dbbeb5",
+  "counts": {
+    "timeout_or_closed": 10536,
+    "responding": 4333
+  },
+  "limitations": "Illustrative HTTP response scenarios; not measured device protocols; mdns profile uses HTTP gateway surrogate; not empirical fit. No class labels used."
+}

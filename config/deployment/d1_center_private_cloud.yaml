@@ -1,0 +1,29 @@
+# D1 中心私有云集中式（§4.5）：单校区/万兆互联；K8s 生产集群，全组件 3 节点起步
+app:
+  deployment_mode: d1_center_private_cloud
+bus:
+  backend: kafka
+  command_backend: nats           # §6.2 生产：Kafka 事件 + NATS 低延迟指令
+  kafka_replication_factor: 3
+  kafka_partitions: 24
+  flink_parallelism: 32
+graph:
+  backend: nebula
+  nebula_hosts: nebula-graphd:9669
+vector:
+  backend: milvus
+llm:
+  provider: vllm
+  model_main: Qwen2.5-72B-Instruct
+  quantization: none
+agents:
+  orchestrator_backend: langgraph
+  checkpointer_backend: redis
+compliance:
+  masking_backend: presidio
+  audit_backend: immudb
+zerotrust:
+  pdp_backend: casbin
+  soar_engine: shuffle
+observability:
+  otel_endpoint: http://otel-collector:4317

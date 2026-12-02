@@ -1,0 +1,58 @@
+{
+  "checked_on": "2026-11-17",
+  "primary_training": "unsw-traces-2016",
+  "sources": [
+    {
+      "id": "unsw-traces-2016",
+      "official_page": "https://iotanalytics.unsw.edu.au/iottraces.html",
+      "purpose": "M1 packet/flow observations",
+      "license_on_page": "MIT-0",
+      "commercial_dataset_scope": "review publisher terms before production redistribution",
+      "status": "downloaded_20_archives_sha256_verified",
+      "campus_labels": "curated mapping; not author campus labels",
+      "archive_bytes": 114270320
+    },
+    {
+      "id": "unsw-iotraffic-2025",
+      "official_page": "https://iotanalytics.unsw.edu.au/unsw-iotraffic.html",
+      "doi": "10.5061/dryad.w0vt4b94b",
+      "license": "CC0-1.0",
+      "version_id": 392848,
+      "files_manifest": "datasets/raw/unsw-iotraffic/file_metadata.json",
+      "purpose": "M1 preferred newer multiresolution corpus",
+      "status": "metadata_verified_download_401_403",
+      "required_file": "flows.zip",
+      "bytes": 95513089,
+      "sha256": "91d99c0f6074df6552db2c224c34023ba6b9bbdb18a3d18e6b156c5e6affce64"
+    },
+    {
+      "id": "cic-iot-2022",
+      "official_page": "https://www.unb.ca/cic/datasets/iotdataset-2022.html",
+      "purpose": "M1 external validation, idle/active/power states",
+      "status": "catalogued_not_downloaded",
+      "license": "publisher_terms_not_yet_verified"
+    },
+    {
+      "id": "cic-iot-2023",
+      "official_page": "https://www.unb.ca/cic/datasets/iotdataset-2023.html",
+      "purpose": "M7 attack detection, not direct asset-type labels",
+      "status": "catalogued_not_downloaded",
+      "license": "publisher_terms_not_yet_verified"
+    },
+    {
+      "id": "iot23",
+      "official_page": "https://www.stratosphereips.org/datasets-iot23",
+      "purpose": "M7/M9 benign-malicious flows; scenario-heldout",
+      "status": "catalogued_not_downloaded",
+      "flows_archive_bytes_approx": 8800000000,
+      "license": "verify repository release terms"
+    },
+    {
+      "id": "ton-iot",
+      "official_page": "https://research.unsw.edu.au/projects/toniot-datasets",
+      "purpose": "M7 cross-source network/host/telemetry",
+      "status": "catalogued_not_downloaded",
+      "license": "academic free; commercial use requires author approval per official page"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+# 角色继承（g）与策略（p）。默认拒绝：未显式 allow 即拒绝（§4.1 零信任默认）。
+# 智能体角色最小权限（§6.4）：Scout 只读网管，Responder 才有策略写权限。
+p, orchestrator, campus, /api/v1/tasks, (read|write|execute), allow
+p, orchestrator, campus, /api/v1/graph/query, read, allow
+p, orchestrator, campus, /api/v1/playbooks/*, execute, deny
+
+p, scout, campus, /api/v1/assets, (read|write), allow
+p, scout, campus, /api/v1/graph/query, read, allow
+p, scout, campus, /api/v1/mapping/*, execute, allow
+p, scout, campus, /api/v1/playbooks/*, execute, deny
+
+p, assessor, campus, /api/v1/risks, (read|write), allow
+p, assessor, campus, /api/v1/risks/*/verify, execute, allow
+p, assessor, campus, /api/v1/graph/query, read, allow
+
+p, sentinel, campus, /api/v1/incidents, (read|write), allow
+p, sentinel, campus, /api/v1/detection/*, (read|execute), allow
+p, sentinel, campus, /api/v1/graph/query, read, allow
+
+p, responder, campus, /api/v1/playbooks/*, execute, allow
+p, responder, campus, /api/v1/zerotrust/pep/*, execute, allow
+p, responder, campus, /api/v1/incidents, (read|write), allow
+
+p, auditor, campus, /api/v1/audit, read, allow
+p, auditor, campus, /api/v1/audit/*, read, allow
+p, auditor, campus, /api/v1/reports/generate, execute, allow
+p, auditor, campus, /api/v1/assets/identifications/*, read, allow
+
+# 工作台可见性（§6.5）：菜单由同一 PDP 计算，后端仍为强制点
+p, orchestrator, campus, /api/v1/meta/*, read, allow
+p, scout, campus, /api/v1/meta/*, read, allow
+p, assessor, campus, /api/v1/meta/*, read, allow
+p, sentinel, campus, /api/v1/meta/*, read, allow
+p, responder, campus, /api/v1/meta/*, read, allow
+p, auditor, campus, /api/v1/meta/*, read, allow
+
+p, orchestrator, campus, /api/v1/tasks/*, (read|write|execute), allow
+p, sentinel, campus, /api/v1/tasks, read, allow
+p, sentinel, campus, /api/v1/tasks/*, read, allow
+
+# 后台任务页（TaskView）实际读写 /api/v1/jobs；菜单可见性与数据入口保持一致
+p, orchestrator, campus, /api/v1/jobs, read, allow
+p, orchestrator, campus, /api/v1/jobs/*, read, allow
+p, sentinel, campus, /api/v1/jobs, read, allow
+p, sentinel, campus, /api/v1/jobs/*, read, allow
+
+p, orchestrator, campus, /api/v1/approvals, read, allow
+p, orchestrator, campus, /api/v1/approvals/*, (read|write), allow
+p, responder, campus, /api/v1/approvals, read, allow
+p, responder, campus, /api/v1/approvals/*, (read|write), allow
+p, auditor, campus, /api/v1/approvals, read, allow
+p, auditor, campus, /api/v1/approvals/*, (read|write), allow
+p, auditor, campus, /api/v1/zerotrust/pep/*, execute, deny
+
+# PII 目的限定查询（§5.9）：仅 auditor/工单流程可读脱敏后 PII
+p, auditor, campus, /api/v1/pii/*, read, allow
+p, scout, campus, /api/v1/pii/*, read, deny
+
+g, orchestrator, agent
+g, scout, agent
+g, assessor, agent
+g, sentinel, agent
+g, responder, agent
+g, auditor, agent
+# Asset subresources require the same scoped collector permissions.
+p, scout, campus, /api/v1/assets/*, (read|write), allow
+p, auditor, campus, /api/v1/assets/*, read, allow
+
+# Scoped background collector jobs.
+p, scout, campus, /api/v1/jobs, (read|write), allow
+p, scout, campus, /api/v1/jobs/*, (read|write), allow
+
+# Masked evidence; resolution is a read-only POST with purpose and content-level checks.
+p, scout, campus, /api/v1/evidence, (read|write), allow
+p, auditor, campus, /api/v1/evidence, (read|write), allow
+p, scout, campus, /api/v1/evidence/*, read, allow
+p, auditor, campus, /api/v1/evidence/*, read, allow
+p, auditor, campus, /api/v1/evidence/deliveries/*, write, allow
+p, assessor, campus, /api/v1/evidence, read, allow
+p, assessor, campus, /api/v1/evidence/*, read, allow
+p, sentinel, campus, /api/v1/evidence, read, allow
+p, sentinel, campus, /api/v1/evidence/*, read, allow
+p, responder, campus, /api/v1/evidence, read, allow
+p, responder, campus, /api/v1/evidence/*, read, allow
+p, orchestrator, campus, /api/v1/evidence, read, allow
+p, orchestrator, campus, /api/v1/evidence/*, read, allow

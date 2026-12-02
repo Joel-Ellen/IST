@@ -1,0 +1,28 @@
+# 智能体任务契约示例（设计方案 附录 B）
+# 场景：影子资产发现 -> 四模态识别 -> 图谱锚定 -> 风险预检 -> 纳管工单（§4.3 闭环一）
+task_id: T-20261015-0001
+type: shadow_asset_handling
+priority: P1
+created_by: orchestrator
+assignee: scout
+inputs:
+  evidence_ids: [ev-88213]
+  asset_hint: {mac: "3C:5A:B4:11:22:33", ja4: "c0d0e1f2"}
+constraints:
+  scan_profile: campus_safe_L1      # <=50pps, 仅安全探针; 敏感网段切纯被动
+  deadline_s: 300
+  pii_mask: true                    # 经 Presidio 网关
+  business_window: exclude_class_hours
+steps:
+  - {tool: passive_features.pull, args: {modalities: [xstat, xfreq, gcorr]}}
+  - {tool: active_probe.run, args: {profile: L1}}
+  - {tool: fingerprint.fuse, args: {model: gated_multimodal_v2, tau: 0.85}}
+  - {tool: llm.zeroshot_classify, args: {if_below_tau: true}}
+  - {tool: graph.upsert_asset, args: {anchor: device_uuid, state: candidate}}
+  - {tool: risk.preflight, args: {checks: [default_cred, exposure, rogue_nat]}}
+review:
+  critic: assessor
+  on_disagree: escalate_human
+outputs: {schema: asset_record_v2, include: [confidence, evidence_chain]}
+sla: {success_rate: 0.98, timeout_s: 300, retry: 3, backup_worker_switch_s: 3}
+checkpoint: kafka:task-checkpoints/T-20261015-0001

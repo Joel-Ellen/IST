@@ -1,0 +1,30 @@
+# D2 中心认知大脑 + 边缘轻探针（§4.5）：K3s 4C8G，72h 自治，仅上传脱敏元数据/图增量边/异常摘要
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+namePrefix: d2-edge-
+replicas:
+  - name: aegis-api
+    count: 1
+  - name: aegis-worker
+    count: 1
+patches:
+  - target: {kind: ConfigMap, name: aegis-config}
+    patch: |-
+      - op: add
+        path: /data/AEGIS_DEPLOYMENT_MODE
+        value: d2_center_with_edge
+      - op: add
+        path: /data/AEGIS__LLM__MODEL_EDGE
+        value: Qwen2.5-7B-Instruct
+      - op: add
+        path: /data/AEGIS__SCAN__WORKER_CONCURRENCY
+        value: "8"
+  - target: {kind: Deployment, name: aegis-worker}
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests: {cpu: "1", memory: "2Gi"}
+          limits: {cpu: "4", memory: "8Gi"}   # 4C8G 边缘节点

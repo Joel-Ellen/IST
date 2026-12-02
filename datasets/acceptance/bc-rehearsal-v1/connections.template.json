@@ -1,0 +1,122 @@
+{
+  "schema": "acceptance-intake-v1",
+  "services": [
+    {
+      "name": "NetApp",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "Suricata",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "Wazuh",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "PacketFence-CoA",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "Cilium-eBPF",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "OpenZiti",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "immudb",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "Milvus",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "vLLM",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "Keycloak",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "PostgreSQL",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "Kafka",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    },
+    {
+      "name": "NATS",
+      "endpoint": null,
+      "credential_env": null,
+      "ca_path": null,
+      "sandbox": null,
+      "status": "not_configured",
+      "evidence": null
+    }
+  ]
+}

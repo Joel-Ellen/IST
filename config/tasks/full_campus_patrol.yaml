@@ -1,0 +1,28 @@
+# 智能体任务契约：全量周巡（§5.2.1 / §5.6 巡检计划生成，M17 覆盖率对账）
+task_id: T-20261015-0003
+type: campus_patrol_full
+priority: P2
+created_by: orchestrator
+assignee: scout
+inputs:
+  scope: {campus: all, asset_classes: 10, target_count: 12000}
+constraints:
+  scan_profile: campus_safe_L2      # 常规 <=200pps
+  deadline_s: 86400                 # 全量巡检 <=24h（§6.1 SLA）
+  pii_mask: true
+  business_window: exclude_class_hours
+  sensitive_segment_passive_only: true
+steps:
+  - {tool: mapping.plan_shards, args: {concurrency: 16}}
+  - {tool: mapping.run_census, args: {engine: zmap}}
+  - {tool: mapping.run_port_service, args: {engines: [naabu, masscan, nmap]}}
+  - {tool: mapping.run_fingerprint, args: {engines: [fingerprintx, nerva, observerward]}}
+  - {tool: fingerprint.fuse, args: {model: gated_multimodal_v2, tau: 0.85}}
+  - {tool: graph.upsert_asset, args: {anchor: device_uuid, state: managed}}
+  - {tool: ledger.diff, args: {against: netbox, emit: shadow_candidate}}
+review:
+  critic: auditor
+  on_disagree: escalate_human
+outputs: {schema: patrol_report_v1, include: [coverage_rate, confidence, evidence_chain]}
+sla: {success_rate: 0.98, timeout_s: 86400, retry: 3, backup_worker_switch_s: 3}
+checkpoint: kafka:task-checkpoints/T-20261015-0003

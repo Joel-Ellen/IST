@@ -1,0 +1,81 @@
+# 开发联调依赖栈（框架默认 runtime_profile=local 时无需启动）
+# 生产拓扑与容量见 deploy/README.md 与设计方案 §7.4
+name: campus-aegis-dev
+
+services:
+  kafka:
+    image: bitnami/kafka:3.7
+    environment:
+      KAFKA_CFG_NODE_ID: 0
+      KAFKA_CFG_PROCESS_ROLES: controller,broker
+      KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: 0@kafka:9093
+      KAFKA_CFG_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_CFG_NUM_PARTITIONS: 24          # §7.4 Kafka 24 分区
+      KAFKA_CFG_DEFAULT_REPLICATION_FACTOR: 1
+    ports: ["9092:9092"]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  nebula-graphd:
+    image: vesoft/nebula-graphd:v3.6
+    command: --flagfile /usr/local/nebula/etc/nebula-graphd.conf
+    ports: ["9669:9669"]
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    ports: ["9000:9000", "8123:8123"]
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+    ports: ["9200:9200"]
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: aegis
+      MINIO_ROOT_PASSWORD: aegis-dev-only
+    ports: ["9010:9000", "9001:9001"]
+
+  milvus:
+    image: milvusdb/milvus:v2.4-latest
+    command: ["milvus", "run", "standalone"]
+    ports: ["19530:19530"]
+
+  immudb:
+    image: codenotary/immudb:1.9
+    ports: ["33222:33222"]
+
+  presidio:
+    image: mcr.microsoft.com/presidio-anonymizer:latest
+    ports: ["5001:5001"]
+
+  vllm:
+    image: vllm/vllm-openai:latest
+    command: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--port", "8000"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ports: ["8000:8000"]
+    profiles: ["gpu"]
+
+  aegis-api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.api
+    environment:
+      AEGIS__APP__RUNTIME_PROFILE: production
+      AEGIS__BUS__KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      AEGIS__GRAPH__NEBULA_HOSTS: nebula-graphd:9669
+      AEGIS__STORAGE__REDIS_URL: redis://redis:6379/0
+    depends_on: [kafka, redis]
+    ports: ["8080:8080"]

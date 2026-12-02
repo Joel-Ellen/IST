@@ -1,0 +1,103 @@
+{
+  "synthetic_inputs": true,
+  "acceptance_passed": false,
+  "checks": [
+    {
+      "id": "boot-d1-center",
+      "status": "not_run",
+      "required_evidence": [
+        "hardware inventory",
+        "rendered configuration",
+        "process startup log",
+        "readiness response",
+        "restart recovery log"
+      ]
+    },
+    {
+      "id": "boot-d2-edge",
+      "status": "not_run",
+      "required_evidence": [
+        "hardware inventory",
+        "rendered configuration",
+        "process startup log",
+        "readiness response",
+        "restart recovery log"
+      ]
+    },
+    {
+      "id": "boot-d3-hybrid",
+      "status": "not_run",
+      "required_evidence": [
+        "hardware inventory",
+        "rendered configuration",
+        "process startup log",
+        "readiness response",
+        "restart recovery log"
+      ]
+    },
+    {
+      "id": "boot-d4-airgap",
+      "status": "not_run",
+      "required_evidence": [
+        "hardware inventory",
+        "rendered configuration",
+        "process startup log",
+        "readiness response",
+        "restart recovery log"
+      ]
+    },
+    {
+      "id": "kafka-rf3-tls",
+      "status": "not_run",
+      "required_evidence": [
+        "three independent broker hosts",
+        "24 partitions RF=3 minISR>=2 metadata",
+        "TLS hostname and CA validation",
+        "reject untrusted client",
+        "acks=all delivery receipts"
+      ]
+    },
+    {
+      "id": "capacity",
+      "status": "not_run",
+      "required_evidence": [
+        "12000-device input manifest",
+        "arrival-rate schedule and concurrency",
+        "CPU/RAM/disk/network metrics",
+        "latency histogram and errors",
+        "published/consumed unique ID reconciliation"
+      ]
+    },
+    {
+      "id": "chaos-single-broker",
+      "status": "not_run",
+      "required_evidence": [
+        "baseline offsets",
+        "one broker outage timestamp",
+        "ISR transitions",
+        "consumer progress and ID reconciliation",
+        "recovery duration"
+      ]
+    },
+    {
+      "id": "chaos-below-minisr",
+      "status": "not_run",
+      "required_evidence": [
+        "two broker outage timestamps",
+        "write rejection evidence",
+        "outbox retained records",
+        "recovery and replay reconciliation"
+      ]
+    },
+    {
+      "id": "chaos-dependencies",
+      "status": "not_run",
+      "required_evidence": [
+        "isolated target list",
+        "timeout and retry evidence",
+        "rollback evidence",
+        "recovery readiness"
+      ]
+    }
+  ]
+}

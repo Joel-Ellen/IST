@@ -1,0 +1,45 @@
+{# 资产台账报告模板（§5.9 报告引擎；Jinja2 标准模板 + GraphRAG 动态段落填充） #}
+# {{ title | default("校园资产台账报告") }}
+
+- 报告编号：{{ report_id }}
+- 统计范围：{{ scope.campus | default("全校") }} / {{ scope.period | default("本期") }}
+- 生成时间：{{ generated_at }}
+- 渲染引擎：{{ renderer }}{% if degraded %}（已降级为结构化统计模板）{% endif %}
+
+## 1. 资产总览
+
+| 指标 | 数值 |
+|---|---|
+| 资产总数 | {{ stats.total_assets | default(0) }} |
+| 已纳管 | {{ stats.managed | default(0) }} |
+| 影子资产 | {{ stats.shadow | default(0) }} |
+| 隔离观察 | {{ stats.isolated | default(0) }} |
+| 识别准确率(M1) | {{ metrics.M1 | default("n/a") }} |
+| 归属与位置准确率(M2) | {{ metrics.M2 | default("n/a") }} |
+
+## 2. 资产类别分布
+
+{% for row in stats.by_type | default([]) -%}
+- {{ row.type }}：{{ row.count }} 台（占比 {{ row.ratio }}）
+{% else -%}
+- 暂无数据
+{% endfor %}
+
+## 3. 影子资产与纳管建议
+
+{% for item in shadow_items | default([]) -%}
+### {{ item.asset_id }}（{{ item.type }}）
+- 位置：{{ item.location | default("未知") }}
+- 责任推断：{{ item.owner_hint | default("待确认") }}（置信度 {{ item.confidence }}）
+- 证据链：{{ item.evidence_ids | join(", ") }}
+- 建议：{{ item.suggestion }}
+{% else -%}
+本期未发现新增影子资产。
+{% endfor %}
+
+## 4. 智能分析段落（GraphRAG 动态填充）
+
+{{ graphrag_paragraph | default("（大模型高负载时该段落自动降级为统计模板，§5.9）") }}
+
+---
+> 本报告由 CampusAegis Auditor 智能体自动生成；引用片段 ID：{{ citations | join(", ") | default("无") }}

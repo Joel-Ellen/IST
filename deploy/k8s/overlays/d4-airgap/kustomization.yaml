@@ -1,0 +1,29 @@
+# D4 气隙离线一体机（§4.5 V1.1）：物理隔离、单向光闸导入、INT4/FP8 量化、离线规则包
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+namePrefix: d4-
+patches:
+  - target: {kind: ConfigMap, name: aegis-config}
+    patch: |-
+      - op: add
+        path: /data/AEGIS_DEPLOYMENT_MODE
+        value: d4_airgap
+      - op: add
+        path: /data/AEGIS__LLM__QUANTIZATION
+        value: int4
+      # 气隙模式：禁用云端备用模型与出域遥测（§4.5 D4）
+      - op: add
+        path: /data/AEGIS__LLM__MODEL_CLOUD
+        value: ""
+      - op: add
+        path: /data/AEGIS__OBSERVABILITY__OTEL_ENDPOINT
+        value: ""
+  - target: {kind: Deployment, name: aegis-api}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: AEGIS_AIRGAP
+            value: "true"

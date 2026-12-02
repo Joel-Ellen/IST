@@ -1,0 +1,41 @@
+name: security-e2e-240-v3
+version: 2
+description: 合成评测数据集（框架自检与基线用；正式评测请替换为 §7.1 综合测试集）
+license: internal-synthetic
+schema_hint: campus_aegis.v1
+asset_classes: 10
+device_count: 20
+shadow_devices: 1
+files:
+  samples: samples.jsonl
+  ground_truth: ground_truth.csv
+  ledger: ledger.csv
+  scan_current: scan_current.csv
+  scan_previous: scan_previous.csv
+  change_tickets: change_tickets.csv
+  nat_signals: nat_signals.csv
+  assets: assets.jsonl
+  vulnerabilities: vulnerabilities.jsonl
+  vuln_truth: vuln_truth.csv
+  risk_truth: risk_truth.csv
+  attack_scenarios: attack_scenarios.jsonl
+splits:
+  train: 10
+  test: 7
+  dev: 2
+  blind: 1
+class_distribution:
+  access_controller: 2
+  building_hvac_meter: 2
+  dc_server: 2
+  generic_iot_sensor: 2
+  lab_instrument: 2
+  office_mobile_terminal: 2
+  security_camera: 2
+  self_service_kiosk: 2
+  wired_switch_router: 2
+  wireless_ap_controller: 2
+created_at: '2026-11-29T01:57:31.168082+00:00'
+acceptance_eligible: false
+notes: 由 campus_aegis.eval.synthetic 生成；seed 决定可复现性；v2 增加可观测设备证书身份链; 20 attack scenarios;
+  synthetic, not acceptance

@@ -1,0 +1,42 @@
+{# 事件调查卡片/报告模板（§5.7.2 四段式可解释预警 + §5.9 报告引擎） #}
+# 安全事件调查报告：{{ incident.title | default(incident_id) }}
+
+- 事件编号：{{ incident_id }}
+- 严重级别：{{ incident.severity | default("high") }}
+- 处置路径：{{ response_path | default("fastpath") }}（快路径 P50 目标 1.85s）
+- 端到端时延：{{ latency_ms | default("n/a") }} ms
+- trace_id：{{ trace_id }}
+
+## ① 归因证据链
+
+{{ card.attribution_evidence | default("待生成") }}
+
+## ② 空间与责任定位
+
+{{ card.spatial_responsibility | default("待生成") }}
+
+## ③ 攻击演进推演（MulVAL what-if）
+
+{{ card.attack_progression | default("待生成") }}
+
+## ④ 分级处置建议与回滚方案
+
+{{ card.response_and_rollback | default("待生成") }}
+
+## 攻击链（HSG 摘要）
+
+| 战术阶段 | 告警 | 置信度 |
+|---|---|---|
+{% for phase in chain.tactic_phases | default([]) -%}
+| {{ phase }} | {{ chain.alerts_by_phase[phase] | default("") }} | {{ chain.confidence_by_phase[phase] | default("") }} |
+{% endfor %}
+
+## 机器可读六元组
+
+```json
+{{ sextuple_json | default("{}") }}
+```
+
+---
+> 引用校验：{{ "通过" if card.citation_verified is true else ("未校验（本次报告未生成 LLM 卡片）" if card.citation_verified is none else "未通过（存在无出处断言，已拦截）") }}
+> 审计归档：immudb index={{ audit_index | default("n/a") }}，Merkle 证明={{ "已生成" if audit_proof else "待生成" }}

@@ -1,0 +1,28 @@
+# 处置 Playbook（设计方案 附录 C）：快路径预编译原子剧本
+playbook: pb_fastpath_contain_compromised_host
+version: 4            # V1.1: 快慢双路径
+mode: fastpath_precompiled
+trigger: {tscore_below: 40, confidence: ">=0.9"}
+approval:
+  auto_if: {asset_criticality: "<=3", window: outside_class}
+  guardrail: {core_academic_research: block_attack_source_session_only}
+  else: soc_leader_on_duty
+parallel_actions:
+  - id: nac_isolate
+    tool: packetfence.coa
+    params: {action: quarantine_vlan, allow: [patch_server], budget_ms: 800}
+    verify: {tool: net.check_reachability, expect: denied}
+    rollback: {tool: packetfence.coa_restore}
+  - id: host_block
+    tool: cilium.ebpf_policy      # 或 wazuh.active_response
+    params: {deny: [lateral_smb, outbound_nonwhitelist]}
+    verify: {tool: edr.check_policy, expect: applied}
+  - id: session_revoke
+    tool: openziti.revoke_token
+    params: {subject: bound_sessions(asset)}
+slowpath_async:
+  - {tool: graphrag.investigation_card, deadline_s: 8, push: soc_dashboard}
+  - {tool: immudb.append_trajectory, args: {include: [agent_trace, mcp_params]}}
+on_failure: {retry: 2, then: escalate_human}
+audit: always
+metrics_hook: [t_detect, t_decide, t_dispatch, t_effect, t_verify]

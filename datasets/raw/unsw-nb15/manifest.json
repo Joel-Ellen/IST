@@ -1,0 +1,22 @@
+{
+  "dataset": "UNSW-NB15",
+  "official_source": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+  "license_note": "UNSW page grants perpetual free academic/public research use and requires citation of the authors' papers",
+  "publisher_partition_counts": {
+    "training_records": 175341,
+    "testing_records": 82332
+  },
+  "files": {
+    "UNSW_NB15_training-set.csv": {
+      "records": 175341,
+      "sha256": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa",
+      "mirror": "https://huggingface.co/datasets/Mouwiya/UNSW-NB15/resolve/8ad6b19373f143086a66f52b0d6035a6959d83a9/UNSW_NB15_training-set.csv"
+    },
+    "UNSW_NB15_official-testing-set.csv": {
+      "records": 82332,
+      "sha256": "7ec02e7e44d72bd265716b33fda0c7f2188b658e3a4ae1aa2c4b306134cd818c",
+      "mirror": "https://raw.githubusercontent.com/tichill/UNSW_DATA/master/UNSW_NB15_training-set.csv",
+      "note": "The mirror repository swaps the two partition filenames; row count and schema match the publisher's 82,332-record test partition."
+    }
+  }
+}

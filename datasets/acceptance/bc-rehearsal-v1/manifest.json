@@ -1,0 +1,12 @@
+{
+  "seed": 20261118,
+  "rows": 12000,
+  "synthetic": true,
+  "acceptance_eligible": false,
+  "sha256": {
+    "acceptance_matrix.json": "7728344abc0a63b80bcb7074b4d431fd27c1cedddc9964e0ad741321107130ef",
+    "campus_ledger.csv": "a25486580eae55dac52940d1fa608ed4ba9e455e402db51ab6a2129f5b567482",
+    "connections.template.json": "fbf684c7b5f3fbc089456259c1f97cd4a6f302f8aaa9dd39bb713690e9ede7db",
+    "environment.json": "643cef7254cdf70d5f33cbf1ba32aed1fdb44a4d394e6b45acc29a0a053d2d74"
+  }
+}

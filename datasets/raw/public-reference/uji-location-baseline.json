@@ -1,0 +1,6 @@
+{
+  "method": "1-nearest-neighbor, squared Euclidean RSSI, missing RSSI=-110, original publisher split",
+  "validation_samples": 1111,
+  "building_correct": 1107,
+  "building_and_floor_correct": 984
+}

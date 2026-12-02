@@ -1,0 +1,69 @@
+# 指纹规则库示例（§5.1.4 指纹库治理）
+# 来源分层：community（Recog/FingerprintHub/JA4/Mercury 模型，周同步）/ learned（聚类+LLM 零样本高置信，双人复核）
+version: 1
+rules:
+  - rule_id: fr-hikvision-onvif-001
+    source: community
+    asset_type: security_camera
+    vendor: Hikvision
+    model_hint: DS-2CD*
+    match:
+      modality: xprobe
+      any_of:
+        - {field: http.server_header, regex: '(?i)Hikvision|Hi-?Vision'}
+        - {field: onvif.device_info, regex: "(?i)Hikvision"}
+        - {field: http.favicon_hash, equals: "mm3:99933399"}
+    confidence: 0.97
+    hit_count: 0
+    enabled: true
+
+  - rule_id: fr-dahua-dh-002
+    source: community
+    asset_type: security_camera
+    vendor: Dahua
+    match:
+      modality: xprobe
+      any_of:
+        - {field: http.title, regex: '(?i)Dahua|Web\s*Login'}
+        - {field: tls.cert_subject_ou, regex: "(?i)Dahua"}
+    confidence: 0.95
+    enabled: true
+
+  - rule_id: fr-modbus-plc-003
+    source: learned
+    asset_type: lab_instrument
+    match:
+      modality: xfreq
+      all_of:
+        - {field: periodicity.dominant_period_s, range: [0.9, 1.1]}
+        - {field: periodicity.harmonic_energy_ratio, gt: 0.6}
+      protocol_hint: modbus-tcp
+    confidence: 0.88
+    enabled: true
+    note: 私有加密协议但有固定心跳的设备走模态二（AuDI, §5.1.1）
+
+  - rule_id: fr-ja4-iot-beacon-004
+    source: learned
+    asset_type: generic_iot_sensor
+    match:
+      modality: xstat
+      all_of:
+        - {field: flow_duration_mean_s, range: [0.05, 0.5]}
+        - {field: dns_entropy, lt: 1.0}
+        - {field: up_down_byte_ratio, range: [0.8, 1.25]}
+    confidence: 0.82
+    enabled: false
+    note: 低效规则示例，命中率长期为 0 时自动下线（§5.1.4）
+
+  - rule_id: fr-rogue-nat-005
+    source: learned
+    asset_type: other
+    match:
+      modality: xstat
+      all_of:
+        - {field: ip_id_monotonic_violation, gt: 0.3}
+        - {field: tcp_timestamp_slope_dev, gt: 0.2}
+        - {field: ttl_hop_anomaly_decrement, gte: 1}
+    confidence: 0.9
+    enabled: true
+    note: 私接 NAT 检测（§5.1.3 第 3 路差分）

@@ -1,0 +1,6 @@
+FROM ghcr.io/data-privacy-stack/presidio-analyzer@sha256:aed0179ce3090d4b0374f769a6660449cf0c91660595055fe1553887e0dd73a8
+USER 0
+RUN python -m pip install --no-cache-dir https://github.com/explosion/spacy-models/releases/download/zh_core_web_sm-3.8.0/zh_core_web_sm-3.8.0-py3-none-any.whl
+COPY configure-presidio-zh.py /tmp/configure-presidio-zh.py
+RUN python /tmp/configure-presidio-zh.py
+USER 1001

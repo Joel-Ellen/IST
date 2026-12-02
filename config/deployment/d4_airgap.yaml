@@ -1,0 +1,30 @@
+# D4 气隙离线一体机（§4.5 V1.1 新增）：物理隔离，单向光闸导入增量特征库，100% 不出域
+app:
+  deployment_mode: d4_airgap
+  env: prod
+bus:
+  backend: kafka
+  command_backend: nats           # §6.2 生产：Kafka 事件 + NATS 低延迟指令
+graph:
+  backend: nebula
+vector:
+  backend: milvus
+llm:
+  provider: vllm
+  model_main: Qwen2.5-72B-Instruct
+  quantization: int4             # 或 fp8
+  model_cloud: ""                # 禁用云端备用
+compliance:
+  masking_backend: presidio
+  audit_backend: immudb
+risk:
+  epss_feed: offline://packs/epss
+  nuclei_template_source: offline://packs/nuclei
+fingerprint:
+  library_sync_cron: ""          # 由单向光闸离线导入替代在线同步
+airgap:
+  enabled: true
+  egress: none
+  diode_import: single_direction_optical
+  offline_packs: [nvd, cnnvd, nuclei, fingerprinthub, epss, attack, milvus_index, model_weights]
+  import_interval_days: 7

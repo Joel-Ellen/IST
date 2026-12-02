@@ -1,0 +1,28 @@
+# 智能体任务契约：攻击链调查（§6.6 闭环二，Sentinel 主责）
+task_id: T-20261015-0002
+type: attack_chain_investigation
+priority: P0
+created_by: orchestrator
+assignee: sentinel
+inputs:
+  evidence_ids: [ev-90011, ev-90012]
+  alert_ids: [al-77120, al-77121, al-77135]
+  incident_id: inc-2026-0007
+constraints:
+  scan_profile: campus_safe_L0      # 纯被动，避免打草惊蛇
+  deadline_s: 60                    # 分诊 SLA <=60s（§6.1）
+  pii_mask: true
+  business_window: any
+steps:
+  - {tool: graph.subgraph_enrich, args: {hops: 2, include: [space, owner, cve, door_access]}}
+  - {tool: detection.attack_mapping, args: {source: [attackg, llm]}}
+  - {tool: provenance.kairos_anomaly_edges, args: {window: 30d}}
+  - {tool: detection.hsg_correlate, args: {min_phases: 3, theta_apt: 0.75}}
+  - {tool: graphrag.investigation_card, args: {sections: 4, citation_verify: true}}
+  - {tool: incident.report, args: {push: [soc_dashboard, workbench]}}
+review:
+  critic: assessor
+  on_disagree: escalate_human
+outputs: {schema: incident_report_v1, include: [confidence, evidence_chain, attack_chain_graph]}
+sla: {success_rate: 0.98, timeout_s: 60, retry: 3, backup_worker_switch_s: 3}
+checkpoint: kafka:task-checkpoints/T-20261015-0002

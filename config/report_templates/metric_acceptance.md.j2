@@ -1,0 +1,23 @@
+{# 月度验收报告模板（§7.3 打点与看板；Auditor 自动生成，M18） #}
+# CampusAegis 指标验收月报（{{ period }}）
+
+| 指标 | 名称 | 阈值 | 设计目标 | 本期实测 | 达标 |
+|---|---|---|---|---|---|
+{% for m in metrics -%}
+| {{ m.id }} | {{ m.name }} | {{ m.threshold }} | {{ m.design_target }} | {{ m.actual if m.actual is defined and m.actual is not none else "待测量" }} | {{ "是" if m.passed is sameas true and m.actual is defined and m.actual is not none else ("否" if m.passed is sameas false and m.actual is defined and m.actual is not none else "待判定") }} |
+{% endfor %}
+
+## 待测量与未达标项
+
+{% for m in metrics if m.passed is not sameas true or m.actual is not defined or m.actual is none -%}
+- **{{ m.id }} {{ m.name }}**：实测 {{ m.actual if m.actual is defined and m.actual is not none else "待测量" }}，责任子系统 {{ m.subsystem | default(m.subsystems | default([]) | join("、")) }}；建议 {{ m.action | default("模型/规则/工程三选一复盘（§8）") }}
+{% else -%}
+- 全部指标达标。
+{% endfor %}
+
+## 打点与对账
+
+- trace 覆盖：{{ trace_coverage | default("n/a") }}
+- 审计双写对账差异：{{ audit_diff | default("待测量") }}
+- 接口成功率(M15)：{{ api_success_rate | default("n/a") }}
+- 报告成功率(M18)：{{ report_success_rate | default("n/a") }}

@@ -1,0 +1,30 @@
+# 北向 API 镜像（附录 D）
+FROM python:3.11-slim AS base
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    AEGIS_CONFIG_DIR=/app/config
+
+WORKDIR /app
+
+COPY pyproject.toml requirements.txt README.md ./
+COPY src ./src
+COPY config ./config
+
+RUN pip install --upgrade pip && pip install -r requirements.txt && pip install '.[postgres,kafka]'
+
+ARG INSTALL_IMMUCLIENT=0
+COPY deploy/docker/install-immuclient.py /tmp/install-immuclient.py
+RUN if [ "$INSTALL_IMMUCLIENT" = 1 ]; then python /tmp/install-immuclient.py; fi \
+    && rm /tmp/install-immuclient.py \
+    && groupadd -g 10001 aegis \
+    && useradd -u 10001 -g 10001 -M -d /app/var aegis \
+    && mkdir -p /app/var && chown 10001:10001 /app/var
+ENV HOME=/app/var
+USER 10001:10001
+
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD python -m campus_aegis.cli doctor --quiet || exit 1
+
+CMD ["python", "-m", "campus_aegis.cli", "serve", "--host", "0.0.0.0", "--port", "8080"]

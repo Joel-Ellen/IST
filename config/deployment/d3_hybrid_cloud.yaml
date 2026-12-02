@@ -1,0 +1,20 @@
+# D3 混合云协同（§4.5）：联盟/区域多校共享；私有云主平台不出校，云端仅情报/训练/跨校报告
+app:
+  deployment_mode: d3_hybrid_cloud
+bus:
+  backend: kafka
+  command_backend: nats           # §6.2 生产：Kafka 事件 + NATS 低延迟指令
+graph:
+  backend: nebula
+llm:
+  provider: vllm
+  model_cloud: cloud-fallback-model
+compliance:
+  masking_backend: presidio
+  purpose_bound_query: true
+  audit_backend: immudb
+egress:
+  allow: [intel_subscription, model_training_eval, cross_campus_report]
+  deny: [raw_pcap, asset_ledger, identity_pii]
+  gateway: desensitization_egress_gateway
+  policy: metadata_and_statistics_only

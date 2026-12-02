@@ -1,0 +1,14 @@
+{
+  "raw_root": "datasets/raw/unsw-traces-2016",
+  "labels": "config/training/unsw2016_labels.csv",
+  "output": "datasets/prepared/unsw2016-real-gcorr-v2",
+  "window_seconds": 900,
+  "max_packets_per_window": 64,
+  "max_flows_per_window": 128,
+  "minimum_packets_per_window": 8,
+  "split_seed": "campus-aegis-v1",
+  "license": "publisher-page-MIT-0",
+  "protocol": "physical-device-heldout",
+  "notes": "Only 3 supported public-source classes; no M2/M3 ground truth; no API needed",
+  "dataset_name": "unsw2016-real-gcorr-v2"
+}

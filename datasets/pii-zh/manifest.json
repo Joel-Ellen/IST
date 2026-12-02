@@ -1,0 +1,15 @@
+{
+ "name": "pii-zh-synthetic-eval-v1",
+ "samples": 25,
+ "synthetic": true,
+ "acceptance_eligible": false,
+ "note": "合成中文 PII 语料，用于 Presidio 中文识别精度联调；不得作为验收结论",
+ "entity_types": [
+  "person_name",
+  "student_staff_id",
+  "phone",
+  "id_card",
+  "email",
+  "dorm_room"
+ ]
+}

@@ -1,0 +1,13 @@
+name: ist-dependencies
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:16379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+  immudb:
+    image: codenotary/immudb:1.9
+    ports: ["127.0.0.1:33222:3322"]
+    volumes: ["audit:/var/lib/immudb"]
+volumes:
+  audit:

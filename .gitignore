@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime artifacts
+var/
+logs/
+*.log
+data/
+!.gitkeep
+.env
+.env.*
+!.env.example
+/.playwright-cli/
+/output/playwright/
+/_pdf_extract.txt
+
+# Local identity and session state
+/.identity-*
+/.state-*
+
+# Secrets
+config/secrets/
+*.pem
+*.key
+# Downloaded real corpora and derived training artifacts
+datasets/raw/**/*.zip
+datasets/raw/**/*.pcap
+datasets/raw/**/*.pcapng
+datasets/raw/**/*.tar.gz
+datasets/raw/unsw-nb15/*.csv
+datasets/raw/public-reference/*.csv
+datasets/raw/public-reference/*.gz
+datasets/prepared/
+datasets/simulated/asset-eval-*/

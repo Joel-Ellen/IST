@@ -1,0 +1,18 @@
+# D3 混合云协同（§4.5）：私有云主平台不出校；云端仅承载情报订阅/模型训练评测/跨校报告
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+namePrefix: d3-
+patches:
+  - target: {kind: ConfigMap, name: aegis-config}
+    patch: |-
+      - op: add
+        path: /data/AEGIS_DEPLOYMENT_MODE
+        value: d3_hybrid_cloud
+      - op: add
+        path: /data/AEGIS__LLM__MODEL_CLOUD
+        value: cloud-fallback-model
+      - op: add
+        path: /data/AEGIS__COMPLIANCE__PURPOSE_BOUND_QUERY
+        value: "true"

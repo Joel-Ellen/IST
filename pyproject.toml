@@ -1,0 +1,107 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "campus-aegis"
+version = "0.1.0"
+description = "CampusAegis (校园智盾) - AI-agent driven campus asset identification & security platform. Code framework / scaffold."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "CampusAegis Team" }]
+keywords = ["campus", "asset-management", "security", "multi-agent", "zero-trust", "knowledge-graph"]
+
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "PyYAML>=6.0",
+    "typer>=0.12",
+    "fastapi>=0.111",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "jinja2>=3.1",
+    "networkx>=3.3",
+    "rich>=13.7",
+    "prometheus-client>=0.20",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2,<4"]
+kafka = ["confluent-kafka>=2.4,<3"]
+# 低延迟指令通道（设计方案 §6.2：Core NATS 快路径下发）
+nats = ["nats-py>=2.7,<3"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+# 机器学习与特征工程（设计方案 §5.1.2 L1 门控融合 / §5.3 HAN / §5.5 L2-L3 模型）
+ml = [
+    "scikit-learn>=1.5",
+    "lightgbm>=4.3",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=16.0",
+    "torch>=2.3",
+    "torch-geometric>=2.5",
+]
+
+# 智能体编排内核（设计方案 §6.2 / §9：LangGraph StateGraph + Checkpointer + MCP）
+agents = [
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+    "mcp>=1.0",
+]
+# 数据面（设计方案 §4.2 L2 / §9）
+streaming = [
+    "confluent-kafka>=2.4",
+    "nats-py>=2.7",
+    "redis>=5.0",
+    "clickhouse-connect>=0.7",
+    "elasticsearch>=8.13",
+    "pymilvus>=2.4",
+]
+# 图数据库后端（设计方案 §5.2.3）
+graph = [
+    "nebula3-python>=3.6",
+    "neo4j>=5.20",
+]
+# 零信任与策略（设计方案 §5.8）
+policy = [
+    "casbin>=1.35",
+]
+
+[project.scripts]
+aegis = "campus_aegis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["campus_aegis*"]
+
+[tool.setuptools.package-data]
+campus_aegis = ["py.typed", "**/*.yaml", "**/*.yml", "**/*.j2", "**/*.json"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["network: 真实外网集成测试（默认跳过，需环境变量显式启用）", "slow: 长耗时实验用例（默认跳过，--slow 或 -m slow 显式启用）"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.10"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+warn_unused_ignores = false

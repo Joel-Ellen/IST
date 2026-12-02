@@ -1,0 +1,13 @@
+name: ist-identity
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ist-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${IST_KEYCLOAK_PASSWORD:?Set a local admin password}
+    ports: ["127.0.0.1:18080:8080"]
+    mem_limit: 1g
+    volumes: ["identity:/opt/keycloak/data"]
+volumes:
+  identity:
